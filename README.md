@@ -1,4 +1,5 @@
 # parallel-strassens-matrix
+PUBLISHED PAPER UNDER IEEE ACM ICACS 2023, DOI: 10.1145/3631908.3631910
 code that implements Strassens matrix algorithm in parallel with the Core Processors  
 
 the mainex2 is the main code with strassens algorithm, along with extensive libraries to help execute the matrix multiplication 
