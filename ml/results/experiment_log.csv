@@ -1,0 +1,4 @@
+run_id,model,seed,val_rmse,val_r2,test_rmse,test_r2,n_train,features
+LinearRegression_20260313_193257,LinearRegression,42,10.1807,0.3432,11.4873,0.0407,28,"['matrix_size', 'n_cores', 'log_matrix_size', 'cores_inv']"
+RandomForest_20260313_193258,RandomForest,42,10.8244,0.2575,10.7464,0.1605,28,"['matrix_size', 'n_cores', 'log_matrix_size', 'cores_inv']"
+GradientBoosting_20260313_193258,GradientBoosting,42,10.7956,0.2614,10.7485,0.1601,28,"['matrix_size', 'n_cores', 'log_matrix_size', 'cores_inv']"
