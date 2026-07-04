@@ -717,6 +717,65 @@ pre.code-block .cm {
   color: #fff;
   pointer-events: none;
 }
+.sim-gantt.compact .sim-lane-track {
+  height: 16px;
+}
+.sim-gantt.compact .sim-bar-label {
+  font-size: 9px;
+  left: 7px;
+}
+.sim-gantt.compact .sim-idle-note {
+  font-size: 9.5px;
+}
+
+/* ── Race mode ──────────────────────────────────────────── */
+.race-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 16px;
+}
+@media (max-width: 760px) {
+  .race-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.racer {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.racer.done {
+  border-color: var(--baseline);
+}
+.racer-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+}
+.racer-name {
+  font-weight: 650;
+}
+.racer-meta {
+  color: var(--text-muted);
+}
+.racer-clock,
+.racer-finish {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+.racer-finish {
+  color: var(--good);
+  font-weight: 600;
+}
+.racer .sim-progress {
+  margin-bottom: 12px;
+}
+
 .sim-idle-note {
   position: absolute;
   left: 10px;
