@@ -6,6 +6,9 @@ runtime-prediction extension — as an interactive portfolio piece.
 
 - **Overview** — the paper, headline stats, and key result
 - **Algorithm** — why Strassen + parallelism works, with the core code
+- **Simulation** — animated replay of any size × core run: quadrant split,
+  the 7 products scheduled onto core lanes, and a clock scaled to the real
+  measured runtime
 - **Benchmarks** — interactive runtime/speedup/memory charts and the full dataset
 - **Machine Learning** — model comparison, experiment log, and error analysis
 

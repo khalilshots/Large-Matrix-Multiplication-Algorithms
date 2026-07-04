@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react'
 import Overview from './tabs/Overview.jsx'
 import Algorithm from './tabs/Algorithm.jsx'
 import Benchmarks from './tabs/Benchmarks.jsx'
+import Simulate from './tabs/Simulate.jsx'
 import ML from './tabs/ML.jsx'
 import { DOI_URL, REPO_URL } from './data.js'
 
 const TABS = [
   { id: 'overview', label: 'Overview' },
   { id: 'algorithm', label: 'Algorithm' },
+  { id: 'simulate', label: 'Simulation' },
   { id: 'benchmarks', label: 'Benchmarks' },
   { id: 'ml', label: 'Machine Learning' },
 ]
@@ -92,6 +94,7 @@ export default function App() {
       <main>
         {tab === 'overview' && <Overview goTo={goTo} />}
         {tab === 'algorithm' && <Algorithm />}
+        {tab === 'simulate' && <Simulate />}
         {tab === 'benchmarks' && <Benchmarks />}
         {tab === 'ml' && <ML />}
       </main>

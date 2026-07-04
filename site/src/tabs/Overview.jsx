@@ -72,6 +72,11 @@ export default function Overview({ goTo }) {
               and why it beats naive multiplication.
             </li>
             <li>
+              <strong>Simulation</strong> — watch any size × core
+              configuration execute, replayed against its real measured
+              runtime.
+            </li>
+            <li>
               <strong>Benchmarks</strong> — interactive charts of the
               paper&rsquo;s runtime and memory measurements.
             </li>
