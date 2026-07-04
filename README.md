@@ -6,6 +6,14 @@ DOI: [10.1145/3631908.3631910](https://doi.org/10.1145/3631908.3631910)
 
 Implementation of Strassen's matrix multiplication algorithm parallelized across CPU cores, with a follow-up ML component that predicts runtime from matrix size and core count.
 
+## 🌐 Interactive Showcase
+
+An interactive React site presents the algorithm, benchmark charts, and the ML experiment results:
+
+**[khalilshots.github.io/Large-Matrix-Multiplication-Algorithms](https://khalilshots.github.io/Large-Matrix-Multiplication-Algorithms/)**
+
+Source lives in [`site/`](site/) and deploys to GitHub Pages automatically (one-time setup: repository **Settings → Pages → Source → GitHub Actions**). To run it locally: `cd site && npm install && npm run dev`.
+
 ---
 
 ## Files
@@ -18,6 +26,7 @@ Implementation of Strassen's matrix multiplication algorithm parallelized across
 | `data/benchmarks.csv` | Benchmark dataset collected from the experiments in the paper |
 | `ml/predict_runtime.py` | ML models (Random Forest, Gradient Boosting, Linear Regression) trained to predict CPU runtime from matrix size and core count |
 | `ml/results/` | Experiment logs, trained model checkpoint, and diagnostic plots |
+| `site/` | Interactive React showcase of the algorithm, benchmarks, and ML results |
 
 ## Paper & Slides
 
