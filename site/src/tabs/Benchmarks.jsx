@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { BarChart, LineChart } from '../components/charts.jsx'
+import Heatmap from '../components/Heatmap.jsx'
 import {
   BENCHMARKS,
   memorySeries,
   runtimeSeries,
   speedupData,
+  speedupGrid,
 } from '../data.js'
 
 const fmtSec = (v) => `${v}s`
@@ -34,6 +36,38 @@ export default function Benchmarks() {
           The big drop happens from 1 → 2 cores at every size. Past ~6 cores,
           thread management overhead starts pushing runtime back <em>up</em> on
           the 3000 and 4000 matrices.
+        </p>
+      </div>
+
+      <div className="card">
+        <h2>Speedup map — every core count × every size</h2>
+        <p className="card-sub">
+          Each cell is one measured run, colored by its speedup over the
+          1-core baseline for that matrix size — darker is faster. The best
+          cell per row is labeled; hover any cell for the exact runtime.
+        </p>
+        <Heatmap
+          rows={speedupGrid().map((row) => ({
+            label: row.label,
+            cells: row.cells.map((c) => ({
+              x: c.x,
+              value: c.value,
+              tooltip: [
+                { label: 'Runtime', value: `${c.runtime.toFixed(3)} s` },
+                { label: 'Speedup', value: `${c.value.toFixed(2)}×` },
+              ],
+            })),
+          }))}
+          xLabel="CPU cores"
+          valueDomain={[1, 4.6]}
+          valueFormat={(v) => `${Number(v.toFixed(1))}×`}
+          legendLabel="speedup"
+        />
+        <p className="axis-note">
+          The pattern is the paper&rsquo;s finding at a glance: every row jumps
+          from light to dark at 2 cores, and no row keeps getting darker to the
+          right — added cores beyond ~4–6 buy nothing, and on the two large
+          sizes the cells visibly lighten again as thread overhead wins.
         </p>
       </div>
 

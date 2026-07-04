@@ -102,6 +102,22 @@ export function speedupData() {
   })
 }
 
+// Speedup over the 1-core baseline for every (size, cores) cell.
+export function speedupGrid() {
+  return SIZES.map((size) => {
+    const rows = BENCHMARKS.filter((r) => r.size === size)
+    const base = rows.find((r) => r.cores === 1).cpu
+    return {
+      label: `${size}×${size}`,
+      cells: rows.map((r) => ({
+        x: r.cores,
+        value: base / r.cpu,
+        runtime: r.cpu,
+      })),
+    }
+  })
+}
+
 // From ml/results/experiment_log.csv (seed 42, 60/20/20 split, 28 train rows).
 export const ML_RESULTS = [
   {
