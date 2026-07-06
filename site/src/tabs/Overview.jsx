@@ -1,21 +1,45 @@
 import { DOI_URL, REPO_URL } from '../data.js'
+import HeroPreview from '../components/HeroPreview.jsx'
 
 export default function Overview({ goTo }) {
   return (
     <>
       <section className="hero">
-        <div className="badge-row">
-          <span className="badge">Published · ACM ICACS 2023</span>
-          <span className="badge neutral">Python · NumPy</span>
-          <span className="badge neutral">scikit-learn</span>
+        <div className="hero-grid">
+          <div>
+            <span className="eyebrow">
+              Published research · ACM ICACS 2023
+            </span>
+            <h1>
+              Large Matrix Multiplication Algorithms: Analysis and Comparison
+            </h1>
+            <p>
+              A parallel implementation of Strassen&rsquo;s algorithm,
+              benchmarked across matrix sizes and CPU core counts, published
+              at ACM ICACS 2023 (Larissa, Greece) — then extended with a
+              machine-learning layer that predicts runtime from problem size
+              and parallelism.
+            </p>
+            <div className="badge-row">
+              <span className="badge neutral">Python · NumPy</span>
+              <span className="badge neutral">scikit-learn</span>
+              <span className="badge neutral">React · Vite</span>
+            </div>
+            <div className="hero-cta">
+              <button
+                type="button"
+                className="run-btn"
+                onClick={() => goTo('simulate')}
+              >
+                ▶ Watch it run
+              </button>
+              <a href={DOI_URL} target="_blank" rel="noreferrer">
+                Read the paper ↗
+              </a>
+            </div>
+          </div>
+          <HeroPreview />
         </div>
-        <h1>Large Matrix Multiplication Algorithms: Analysis and Comparison</h1>
-        <p>
-          A parallel implementation of Strassen&rsquo;s algorithm, benchmarked
-          across matrix sizes and CPU core counts, published at ACM ICACS 2023
-          (Larissa, Greece) — then extended with a machine-learning layer that
-          predicts runtime from problem size and parallelism.
-        </p>
       </section>
 
       <div className="stat-row">

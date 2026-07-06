@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Overview from './tabs/Overview.jsx'
 import Algorithm from './tabs/Algorithm.jsx'
 import Benchmarks from './tabs/Benchmarks.jsx'
@@ -28,10 +28,59 @@ function initialTab() {
 export default function App() {
   const [tab, setTab] = useState(initialTab)
   const [theme, setTheme] = useState(initialTheme)
+  const tabsRef = useRef(null)
+  const [indicator, setIndicator] = useState(null)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
   }, [theme])
+
+  // Slide a single underline bar to the active tab button instead of
+  // toggling a static border per-button.
+  useLayoutEffect(() => {
+    const measure = () => {
+      const active = tabsRef.current?.querySelector('[aria-selected="true"]')
+      if (!active) return
+      setIndicator({ left: active.offsetLeft, width: active.offsetWidth })
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [tab])
+
+  // Fade + rise each card into view once as it crosses the viewport.
+  // Tab content fully remounts on switch, so this re-scans on every `tab`
+  // change; reduced-motion users get everything shown immediately.
+  useEffect(() => {
+    const targets = document.querySelectorAll('main .card, main .hero')
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+
+    targets.forEach((el, i) => {
+      el.classList.add('reveal')
+      el.style.transitionDelay = `${Math.min(i, 6) * 40}ms`
+    })
+
+    if (reduceMotion) {
+      targets.forEach((el) => el.classList.add('in-view'))
+      return undefined
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view')
+            io.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+    )
+    targets.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [tab])
 
   const goTo = (id) => {
     setTab(id)
@@ -76,7 +125,7 @@ export default function App() {
         </div>
       </header>
 
-      <nav className="tabs" role="tablist" aria-label="Sections">
+      <nav className="tabs" role="tablist" aria-label="Sections" ref={tabsRef}>
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -89,6 +138,13 @@ export default function App() {
             {t.label}
           </button>
         ))}
+        {indicator && (
+          <span
+            className="tab-indicator"
+            style={{ left: indicator.left, width: indicator.width }}
+            aria-hidden="true"
+          />
+        )}
       </nav>
 
       <main>
