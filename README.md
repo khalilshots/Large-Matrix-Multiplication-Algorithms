@@ -1,7 +1,6 @@
 # Large Matrix Multiplication Algorithms: Analysis and Comparison
 
-**Large Matrix Multiplication Algorithms: Analysis and Comparison**
-**Published at ACM ICACS 2023 — Larissa, Greece, October 19–21, 2023**
+**Published at ACM ICACS 2023, Larissa, Greece, October 19 to 21, 2023**  
 DOI: [10.1145/3631908.3631910](https://doi.org/10.1145/3631908.3631910)
 
 Implementation of Strassen's matrix multiplication algorithm parallelized across CPU cores, with a follow-up ML component that predicts runtime from matrix size and core count.
@@ -20,7 +19,7 @@ Source lives in [`site/`](site/) and deploys to GitHub Pages automatically (one-
 
 | File | Description |
 |------|-------------|
-| `mainex2.py` | Core implementation — Strassen's algorithm with parallel execution and timing |
+| `mainex2.py` | Core implementation: Strassen's algorithm with parallel execution and timing |
 | `calculate.py` | Computes the worst-case Big-O for the implemented algorithm |
 | `CPU#.py` | Utility to report the number of available CPU cores on your machine |
 | `data/benchmarks.csv` | Benchmark dataset collected from the experiments in the paper |
@@ -30,8 +29,8 @@ Source lives in [`site/`](site/) and deploys to GitHub Pages automatically (one-
 
 ## Paper & Slides
 
-- [`ICACS 2023-2.pdf`](ICACS 2023-2.pdf) — Published paper
-- [`Khalil Mouhah-CS0019 + Khalil.pptx`](Khalil Mouhah-CS0019 + Khalil.pptx) — Conference presentation slides
+- [`ICACS 2023-2.pdf`](<ICACS 2023-2.pdf>): published paper
+- [`Khalil Mouhah-CS0019 + Khalil.pptx`](<Khalil Mouhah-CS0019 + Khalil.pptx>): conference slides
 
 ## ML Extension
 
@@ -45,7 +44,7 @@ Features used: matrix size, core count, log₂(matrix size), 1/cores. The best m
 
 ## Benchmark Results
 
-From Table 1 of the published paper — CPU execution time (seconds), 1 core vs. best core:
+From Table 1 of the published paper: CPU execution time (seconds), 1 core vs. best core:
 
 | Matrix Size | 1 Core (s) | Best Core | Best Time (s) | Speedup |
 |-------------|------------|-----------|---------------|---------|
@@ -54,7 +53,7 @@ From Table 1 of the published paper — CPU execution time (seconds), 1 core vs.
 | 3000×3000   | 45.0537    | 2 cores   | 10.2825       | **4.4×** |
 | 4000×4000   | 45.5194    | 4 cores   | 10.8105       | **4.2×** |
 
-> Note: Memory usage scales proportionally with core count due to thread overhead — from ~65MB at 1000×1000 to ~1GB at 4000×4000. Full data in `data/benchmarks.csv`.
+> Note: Memory usage scales proportionally with core count due to thread overhead, from ~65MB at 1000×1000 to ~1GB at 4000×4000. Full data in `data/benchmarks.csv`.
 
 ## Usage
 
@@ -78,4 +77,4 @@ If you use this work, please cite the original paper:
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
